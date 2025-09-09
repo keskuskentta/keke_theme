@@ -36,3 +36,12 @@
 .recent {
   font-weight: bold;
 }
+
+/* New topic and unread posts badges */
+.badge-notification.new-topic, .badge-notification.unread-posts {
+  background-color: var(--success);
+}
+
+.sidebar-section-link-suffix.icon.unread svg {
+  color: var(--success)!important;
+}
