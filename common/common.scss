@@ -1,0 +1,38 @@
+/* Header */
+.d-header {
+  box-shadow:none;
+}
+
+/* Banner */
+.banner-box {
+  h1 {
+    color: var(--banner-primary-text);
+  }
+  p {
+    text-align: center;
+  }
+  a {
+    text-decoration: underline;
+  }
+  .button-container .close {
+    .d-button-label, svg {
+      color: var(--banner-primary-text);
+    }
+  }
+}
+
+/* Topic list */
+.topic-list {
+  .topic-list-item-separator {
+    .topic-list-data {
+      border-top: 1px solid var(--success);
+      
+      span {
+        color: var(--success);
+      }
+    }
+  }
+}
+.recent {
+  font-weight: bold;
+}
