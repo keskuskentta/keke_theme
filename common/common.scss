@@ -45,3 +45,13 @@
 .sidebar-section-link-suffix.icon.unread svg {
   color: var(--success)!important;
 }
+
+/* Visited topic line */
+.small-action.topic-post-visited .topic-post-visited-line {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+body.signup-page .d-header, body.login-page .d-header {
+  background-color: var(--header_background);
+}
