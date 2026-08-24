@@ -34,18 +34,15 @@ export default apiInitializer("1.39.0", (api) => {
   });
 
   // Add isNew property to topic model for bolding most recently updated topics
-  api.modifyClass("model:topic", {
-    pluginId: 'keke',
-    get isNew() {
-      const bumpedAt = this.bumpedAt;
-      if (!bumpedAt) return false;
-      
-      // Check if the topic was bumped within the last 4 hours
-      const fourHoursAgo = Date.now() - (4 * 60 * 60 * 1000);
-      const bumpedAtTime = bumpedAt instanceof Date ? bumpedAt.getTime() : new Date(bumpedAt).getTime();
-      
-      return bumpedAtTime > fourHoursAgo;
-    }
+  api.addModelGetter("topic", "isNew", function () {
+    const bumpedAt = this.bumpedAt;
+    if (!bumpedAt) return false;
+
+    // Check if the topic was bumped within the last 4 hours
+    const fourHoursAgo = Date.now() - 4 * 60 * 60 * 1000;
+    const bumpedAtTime = bumpedAt instanceof Date ? bumpedAt.getTime() : new Date(bumpedAt).getTime();
+
+    return bumpedAtTime > fourHoursAgo;
   });
 
   // Modify topic-link to point to the last post for anonymous users
