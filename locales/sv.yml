@@ -1,4 +1,14 @@
 sv:
   theme_metadata:
-    description: 'A theme for Keskuskenttä.'
-  latest_post: "Senaste"
+    description: "Ett tema för Keskuskenttä"
+  replies:
+    one: "%{number} svar"
+    other: "%{number} svar"
+  topics:
+    one: "%{count} ämne"
+    other: "%{count} ämnen"
+  unread_posts:
+    one: "oläst inlägg,"
+    other: "olästa inlägg,"
+  replied: "svarade"
+  started: "startade"

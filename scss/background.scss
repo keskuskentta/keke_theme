@@ -1,0 +1,76 @@
+@use "lib/viewport";
+
+:root {
+  // The same colours further from the middle of the glows
+  --glow-1-soft: color-mix(in srgb, var(--glow-1) 40%, transparent);
+  --glow-2-soft: color-mix(in srgb, var(--glow-2) 34%, transparent);
+
+  // The glass of the header and the menu. With less than 72 %, texts in the
+  // header can be hard to read when there is a photo behind it.
+  --glass: color-mix(in srgb, var(--header_background) 72%, transparent);
+
+  // How far the glows sit from the middle of the page. They stay under the
+  // card on wide screens. On phones the upper glow is behind the header.
+  --glow-offset: min(50vw, 380px);
+  --glow-1-top: 50%;
+  --glow-size: clamp(420px, 58vw, 940px);
+
+  // Discourse's own settings for the space inside the card and around it
+  --main-outlet-padding-top: 14px;
+  --main-outlet-padding-x: 20px;
+  --main-outlet-padding-bottom: 8px;
+
+  @include viewport.until(sm) {
+    --glow-1-top: 0%;
+    --main-outlet-padding-x: 14px;
+    --d-wrap-padding-x: 8px;
+  }
+}
+
+// The background: one colour and two round glows
+#main {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle var(--glow-size) at calc(50% + var(--glow-offset))
+          var(--glow-1-top),
+        var(--glow-1),
+        var(--glow-1-soft) 42%,
+        transparent
+      ),
+      radial-gradient(
+        circle var(--glow-size) at calc(50% - var(--glow-offset)) 110%,
+        var(--glow-2),
+        var(--glow-2-soft) 42%,
+        transparent
+      ),
+      var(--base);
+  }
+}
+
+// The card
+#main #main-outlet {
+  margin-block: 26px 56px;
+  border-radius: 16px;
+  background: var(--secondary);
+  box-shadow:
+    0 14px 44px light-dark(#15232a33, #00000073),
+    0 0 0 1px light-dark(transparent, #ffffff12);
+
+  @include viewport.until(sm) {
+    margin-top: 12px;
+  }
+}
+
+#list-area {
+  margin-bottom: 0;
+}

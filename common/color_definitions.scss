@@ -1,0 +1,56 @@
+// The colours of each court: background, upper glow and lower glow. Each is a
+// pair, first for light mode and then for dark mode.
+//
+// Buttons, links and the chosen tab have the colour of the upper glow. The last
+// colour is for them in dark mode. The home court takes it from the palette.
+$courts:
+  home (#eef2f2 #11171a #396880 #385a69 #d9e83c #616e0f),
+  melbourne (#e8f2fa #0c141c #1866b3 #12508c #38a3dc #176a93 #71b2fc),
+  paris (#f8ebdc #1a120e #b84a20 #96401c #dd7f45 #642a13 #ec8f5e),
+  london (#f0f3ea #0f1410 #1f6b3c #1b5230 #6a3f97 #47296a #7fc091),
+  new-york (#ebf0ec #0e1218 #1d5196 #183f78 #3f8f3a #2f6b2c #7fb0f5);
+
+@mixin court(
+  $base,
+  $base-dark,
+  $upper,
+  $upper-dark,
+  $lower,
+  $lower-dark,
+  $button-dark: null
+) {
+  $button: $tertiary;
+
+  @if $button-dark {
+    $button: dark-light-choose($upper, $button-dark);
+  }
+
+  --base: light-dark(#{$base}, #{$base-dark});
+  --glow-1: light-dark(#{$upper}, #{$upper-dark});
+  --glow-2: light-dark(#{$lower}, #{$lower-dark});
+  --tertiary: #{$button};
+  --tertiary-hover: color-mix(in srgb, #{$button}, #{$primary} 25%);
+}
+
+@each $name, $colors in $courts {
+  // court-calendar.js sets data-court during the tournaments
+  @if $name == home {
+    :root {
+      @include court($colors...);
+    }
+  } @else {
+    :root[data-court="#{$name}"] {
+      @include court($colors...);
+    }
+  }
+
+  // Discourse compiles this file once for every palette. A palette whose
+  // "quaternary" colour is a court's upper glow shows that court all year.
+  @each $color in $colors {
+    @if $color == $quaternary {
+      :root:root:root {
+        @include court($colors...);
+      }
+    }
+  }
+}

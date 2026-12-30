@@ -1,1 +1,17 @@
-
+melbourne:
+  type: string
+  default: "11.1.-31.1."
+paris:
+  type: string
+  default: "17.5.-6.6."
+london:
+  type: string
+  default: "21.6.-11.7."
+new_york:
+  type: string
+  default: "23.8.-12.9."
+active_days:
+  type: integer
+  default: 10
+  min: 1
+  max: 365

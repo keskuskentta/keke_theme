@@ -1,0 +1,7 @@
+// The menu on larger screens is the same glass as the header. Phones have
+// Discourse's own menu. The --d-sidebar variables are Discourse's.
+#main .sidebar-wrapper {
+  --d-sidebar-background: transparent;
+  --d-sidebar-footer-fade: transparent;
+  background: var(--glass);
+}

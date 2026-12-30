@@ -1,4 +1,20 @@
 en:
   theme_metadata:
-    description: 'A theme for Keskuskenttä.'
-  latest_post: "Latest"
+    description: "A theme for Keskuskenttä"
+    settings:
+      melbourne: "Days when the Melbourne colours are shown, written as 11.1.-31.1. Leave empty to skip them. All other days use the forum's own colours."
+      paris: "Days when the Paris colours are shown, written as 17.5.-6.6. Leave empty to skip them."
+      london: "Days when the London colours are shown, written as 21.6.-11.7. Leave empty to skip them."
+      new_york: "Days when the New York colours are shown, written as 23.8.-12.9. Leave empty to skip them."
+      active_days: "Topic lists show the people who have written in the topic during this many last days, at most five. If nobody has, only the latest writer is shown. Needs the plugin keke-latest-posters."
+  replies:
+    one: "%{number} reply"
+    other: "%{number} replies"
+  topics:
+    one: "%{count} topic"
+    other: "%{count} topics"
+  unread_posts:
+    one: "unread post,"
+    other: "unread posts,"
+  replied: "replied"
+  started: "started"

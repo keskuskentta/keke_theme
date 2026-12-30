@@ -1,0 +1,134 @@
+@use "lib/viewport";
+
+.topic-list {
+  --d-table-border-top-height: 0px;
+  --d-topic-list-title-font-size: var(--font-0);
+  --d-topic-list-metadata-top-space: 0;
+  --d-topic-list-data-padding-inline-start: 0;
+  --d-topic-list-data-padding-inline-end: 0;
+  --topic-title-font-weight: 600;
+  --topic-title-font-weight--visited: 600;
+
+  // The column titles are only needed when selecting many topics at once
+  &:not(.bulk-select-enabled) > .topic-list-header:not(:has(.nav-pills)) {
+    display: none;
+  }
+
+  .main-link.topic-list-data {
+    @include category-line($top: 13px, $bottom: 14px);
+    position: relative;
+    padding-block: 11px 12px;
+
+    &:has(.link-bottom-line .badge-category) {
+      padding-inline-start: 14px;
+    }
+  }
+
+  // The line tells the category, so its name is only read aloud
+  .link-bottom-line .badge-category__name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  // The number of unread posts is on the second line of the topic instead
+  .topic-post-badges {
+    display: none;
+  }
+
+  .keke-replies {
+    width: 8.5em;
+    font-size: var(--font-down-1);
+    text-align: right;
+    color: var(--primary-high);
+
+    @include viewport.until(sm) {
+      display: none;
+    }
+  }
+
+  .topic-list-item-separator .topic-list-data {
+    border-top-color: var(--success);
+
+    span {
+      color: var(--success);
+    }
+  }
+}
+
+// The second line of a topic: latest-posts.gjs. The name and the time are grey
+// like at the top of a post, so that the title stands out.
+.keke-latest-posts {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  height: 24px;
+  margin-top: 4px;
+  font-size: var(--font-down-1);
+  white-space: nowrap;
+  color: var(--primary-high);
+
+  // Letters have a little empty space on their left side, so the arrow starts
+  // two pixels in to look aligned with the title
+  &__symbol {
+    flex: none;
+    width: 10px;
+    height: 14px;
+    margin-inline: 2px -3px;
+    fill: var(--primary-high);
+
+    path {
+      fill: none;
+      stroke: var(--primary-high);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__people {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+
+    &.--unread {
+      padding: 2px 9px 2px 3px;
+      border-radius: 12px;
+
+      // Darker in dark mode, so that the grey name is easy to read
+      background: light-dark(
+        color-mix(in srgb, var(--lime) 36%, transparent),
+        color-mix(in srgb, var(--lime) 22%, transparent)
+      );
+    }
+  }
+
+  &__count {
+    padding: 0 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #222;
+    background: var(--lime);
+  }
+
+  &__avatars {
+    flex: none;
+
+    .avatar {
+      width: 20px;
+      height: 20px;
+      box-shadow: 0 0 0 1.5px var(--secondary);
+
+      + .avatar {
+        margin-left: -4px;
+      }
+    }
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,84 @@
+@use "lib/viewport";
+
+// The Alueet page: category-list.gjs
+.keke-categories {
+  margin: 0;
+  list-style: none;
+}
+
+.keke-category {
+  @include category-line($top: 15px, $bottom: 16px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  padding: 13px 0 14px 14px;
+  border-bottom: 1px solid var(--content-border-color);
+
+  @include viewport.until(sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  &.--muted {
+    opacity: 0.6;
+  }
+
+  &__heading {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin: 0;
+    font-size: var(--font-0);
+    line-height: 1.4;
+
+    .badge-category__wrapper {
+      font-size: var(--font-up-1);
+      font-weight: 600;
+    }
+
+    .badge-category {
+      color: var(--primary);
+    }
+
+    @include viewport.until(sm) {
+      justify-content: space-between;
+    }
+  }
+
+  &__topics {
+    font-size: var(--font-down-1);
+    font-weight: normal;
+    white-space: nowrap;
+    color: var(--primary-high);
+  }
+
+  &__description {
+    margin: 3px 0 0;
+    font-size: var(--font-down-1);
+    line-height: 20px;
+    color: var(--primary-high);
+
+    @include viewport.until(sm) {
+      display: none;
+    }
+  }
+
+  &__latest {
+    min-width: 0;
+  }
+
+  &__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--primary);
+
+    @include viewport.until(sm) {
+      font-weight: normal;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@use "lib/viewport";
+
+// The glass header. The blur sits on its own layer: on the header itself it
+// would break the dimming behind the phone menu.
+.d-header {
+  --d-header-icon-color: var(--header_primary);
+  background: none;
+  box-shadow: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    backdrop-filter: blur(24px) saturate(1.25);
+  }
+
+  .header-sidebar-toggle .d-icon,
+  .badge-category__wrapper .badge-category {
+    color: var(--header_primary);
+  }
+
+  // Slightly smaller logo on phones, so it doesn't touch the login button
+  @include viewport.until(sm) {
+    #site-logo {
+      height: 32px;
+    }
+  }
+}

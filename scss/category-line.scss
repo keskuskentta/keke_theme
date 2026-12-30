@@ -1,0 +1,29 @@
+// The category's colour as a vertical line.
+//
+// Discourse draws a small square in front of a category's name. Here the same
+// square is stretched along the left edge of the box around it. The box needs
+// "position: relative" and room for the line on its left side.
+@mixin category-line($top: 0, $bottom: 0) {
+  .badge-category__wrapper {
+    position: static;
+    overflow: visible;
+  }
+
+  .badge-category::before,
+  .badge-category.--style-square::before {
+    content: "";
+    position: absolute;
+    top: $top;
+    bottom: $bottom;
+    left: 0;
+    width: 4px;
+    height: auto;
+    border-radius: 2px;
+
+    // Dark colours are lightened in dark mode
+    background: light-dark(
+      var(--category-badge-color),
+      oklch(from var(--category-badge-color) max(l, 0.62) c h)
+    );
+  }
+}

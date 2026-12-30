@@ -1,92 +1,62 @@
 import { apiInitializer } from "discourse/lib/api";
+import { number } from "discourse/lib/formatter";
 import { i18n } from "discourse-i18n";
-import { htmlSafe } from "@ember/template";
-import formatDate from "discourse/helpers/format-date";
-import avatar from "discourse/helpers/avatar";
+import CategoryList from "../components/category-list";
+import LatestPosts from "../components/latest-posts";
 
-// Templates for desktop activity-column
-const KekeActivityHeader = <template>
-  <th class="activity">{{i18n (themePrefix "latest_post")}}</th>
-</template>;
-
-const KekeActivityCell = <template>
-  <td class="activity {{if @topic.isNew 'recent'}} topic-list-data">
-    {{avatar @topic.lastPosterUser imageSize="medium"}}
-    <span class="latest-info">
-      <span class="name">{{@topic.last_poster_username}}</span>
-      <span>{{formatDate @topic.bumpedAt format="medium-with-ago"}}</span>
-    </span>
+const RepliesCell = <template>
+  <td class="keke-replies topic-list-data">
+    {{i18n
+      (themePrefix "replies")
+      count=@topic.replyCount
+      number=(number @topic.replyCount)
+    }}
   </td>
 </template>;
 
-export default apiInitializer("1.39.0", (api) => {
-
-  // Change desktop topic-list columns
+export default apiInitializer((api) => {
+  // Topic lists: the title, who replied and when, and the number of replies.
+  // Phones use the same rows as larger screens.
   api.registerValueTransformer("topic-list-columns", ({ value: columns }) => {
-    columns.add("keke-activity", {
-      header: KekeActivityHeader,
-      item: KekeActivityCell,
-      after: "posts"
-    });
-    columns.delete("activity");
     columns.delete("posters");
+    columns.delete("views");
+    columns.delete("activity");
+    columns.replace("replies", { item: RepliesCell });
     return columns;
   });
 
-  // Add isNew property to topic model for bolding most recently updated topics
-  api.addModelGetter("topic", "isNew", function () {
-    const bumpedAt = this.bumpedAt;
-    if (!bumpedAt) return false;
+  api.registerValueTransformer("topic-list-item-mobile-layout", () => false);
 
-    // Check if the topic was bumped within the last 4 hours
-    const fourHoursAgo = Date.now() - 4 * 60 * 60 * 1000;
-    const bumpedAtTime = bumpedAt instanceof Date ? bumpedAt.getTime() : new Date(bumpedAt).getTime();
-
-    return bumpedAtTime > fourHoursAgo;
-  });
-
-  // Modify topic-link to point to the last post for anonymous users
-  const loggedInUser = api.getCurrentUser();
   api.renderInOutlet(
-    "topic-link",
+    "topic-list-main-link-bottom",
     <template>
-      {{#if loggedInUser}}
-          {{yield}}
-      {{else}}
-          {{~! no whitespace ~}}
-            <a
-              href={{@outletArgs.topic.lastPostUrl}}
-              data-topic-id={{@outletArgs.topic.id}}
-              class="title"
-              ...attributes
-              >{{htmlSafe @outletArgs.topic.fancyTitle}}</a>
-          {{~! no whitespace ~}}
+      <LatestPosts
+        @topic={{@outletArgs.topic}}
+        @unreadPosts={{@outletArgs.topic.unread_posts}}
+        @unseen={{@outletArgs.topic.unseen}}
+      />
+    </template>
+  );
+
+  // The column titles are hidden, so the button for selecting many topics at
+  // once goes next to the tabs
+  api.registerValueTransformer("bulk-select-in-nav-controls", () => true);
+
+  // Guests go straight to the latest post. Members continue where they left off.
+  if (!api.getCurrentUser()) {
+    api.registerCustomLastUnreadUrlCallback((topic) => topic.lastPostUrl);
+  }
+
+  // The Alueet page
+  api.renderInOutlet(
+    "categories-only-wrapper",
+    <template>
+      {{#if @outletArgs.categories}}
+        <CategoryList @categories={{@outletArgs.categories}} />
       {{/if}}
     </template>
   );
 
-  // Remove the default avatar in mobile with empty template
-  api.renderInOutlet(
-    "topic-list-item-mobile-avatar",
-    <template></template>
-  );
-
-  // Add latest poster avatar + username + timestamp to mobile
-  api.renderInOutlet(
-    "topic-list-item-mobile-bumped-at",
-    <template>
-      <div class="keke-mobile-latest-poster {{if @outletArgs.topic.isNew 'recent'}}">
-        <a href={{@outletArgs.topic.lastPostUrl}}>
-          {{avatar @outletArgs.topic.lastPosterUser imageSize="small"}}
-          <span class="latest-info">
-            <span>{{formatDate @outletArgs.topic.bumpedAt format="tiny" noTitle="true"}}</span>
-          </span>
-        </a>
-      </div>
-    </template>
-  );
-
   // Hide the sidebar on first page load
-  const applicationController = api.container.lookup("controller:application");
-  applicationController.set("showSidebar", false);
+  api.container.lookup("controller:application")?.set("showSidebar", false);
 });

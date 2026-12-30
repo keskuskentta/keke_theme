@@ -1,0 +1,26 @@
+// League Gothic with only capital letters, numbers and basic punctuation (3 KB).
+// Browsers download it only when the invitation is on the page.
+@font-face {
+  font-family: "League Gothic";
+  src: url($league-gothic) format("woff2");
+  font-display: swap;
+}
+
+// Discourse's own invitation at the end of a topic, with another background and
+// headline. The texts are in Discourse's site texts.
+#main .signup-cta {
+  border-radius: 12px;
+  background: linear-gradient(105deg, var(--base) 10%, var(--glow-1-soft));
+
+  // The short answer to "Maybe later" is alone and keeps the normal font
+  h3:not(:only-child) {
+    margin-bottom: 14px;
+    font-family: "League Gothic", "Arial Narrow", sans-serif;
+    font-size: min(3.25rem, 12vw);
+    font-weight: normal;
+    line-height: 1;
+    text-wrap: balance;
+    text-transform: uppercase;
+    color: var(--header_primary);
+  }
+}

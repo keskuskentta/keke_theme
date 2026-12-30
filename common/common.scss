@@ -1,61 +1,17 @@
-/* Header */
-.d-header {
-  box-shadow:none;
-}
+@import "background";
+@import "header";
+@import "menu";
+@import "category-line";
+@import "topic-list";
+@import "categories";
+@import "topic";
+@import "guests";
 
-/* Banner */
-.banner-box {
-  h1 {
-    color: var(--banner-primary-text);
-  }
-  p {
-    text-align: center;
-  }
-  a {
-    text-decoration: underline;
-  }
-  .button-container .close {
-    .d-button-label, svg {
-      color: var(--banner-primary-text);
-    }
-  }
-}
+:root {
+  // The ball yellow of the unread posts
+  --lime: #c8e630;
 
-/* Topic list */
-.topic-list {
-  .topic-list-item-separator {
-    .topic-list-data {
-      border-top: 1px solid var(--success);
-      
-      span {
-        color: var(--success);
-      }
-    }
-  }
-}
-.recent {
-  font-weight: bold;
-}
-
-/* New topic and unread posts badges */
-.badge-notification.unread-posts {
-  background-color: var(--success);
-}
-
-.badge-notification.new-topic::before {
-  background: var(--success);
-}
-
-.sidebar-section-link-suffix.icon.unread svg {
-  color: var(--success)!important;
-}
-
-/* Visited topic line */
-.small-action.topic-post-visited .topic-post-visited-line {
-  border-color: var(--success);
-  color: var(--success);
-}
-
-body.signup-page .d-header, body.login-page .d-header {
-  background-color: var(--header_background);
+  // Discourse's own settings for the corners of buttons and text fields
+  --d-button-border-radius: 8px;
+  --d-input-border-radius: 8px;
 }

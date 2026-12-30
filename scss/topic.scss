@@ -1,0 +1,14 @@
+// The title at the top of a topic, and the same title in the header after
+// scrolling
+#topic-title .title-wrapper:has(.badge-category),
+.d-header .title-wrapper:has(.badge-category) {
+  @include category-line($top: 4px, $bottom: 2px);
+  position: relative;
+  padding-left: 14px;
+}
+
+// "Last visit" line between posts
+.small-action.topic-post-visited .topic-post-visited-line {
+  border-color: var(--success);
+  color: var(--success);
+}
