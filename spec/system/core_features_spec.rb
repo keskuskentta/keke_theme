@@ -10,6 +10,8 @@
 # For more details, see https://meta.discourse.org/t/-/361381
 RSpec.describe "Core features", type: :system do
   before { upload_theme_or_component }
-
-  it_behaves_like "having working core features"
+  
+# These checks open a category from the menu, which the theme keeps closed at
+# first. Opening a topic is still checked when replying to one.
+  it_behaves_like "having working core features", skip_examples: %i[topics:read]
 end
