@@ -2,7 +2,11 @@ import { click, visit } from "@ember/test-helpers";
 import { test } from "qunit";
 import cookie, { removeCookie } from "discourse/lib/cookie";
 import { clearCustomLastUnreadUrlCallbacks } from "discourse/models/topic";
-import { acceptance } from "discourse/tests/helpers/qunit-helpers";
+import pretender, { response } from "discourse/tests/helpers/create-pretender";
+import {
+  acceptance,
+  publishToMessageBus,
+} from "discourse/tests/helpers/qunit-helpers";
 
 const USERS = ["anna", "bo", "cia", "dan"].map((username, index) => ({
   id: index + 1,
@@ -210,6 +214,33 @@ acceptance("Keke theme | Members", function (needs) {
     assert.dom(`${row(105)} .keke-latest-posts__count`).includesText("5");
     assert.deepEqual(avatars(106), ["d", "c"], "wrote lately");
     assert.deepEqual(avatars(107), ["c"], "nobody wrote lately");
+  });
+
+  test("a new reply when the list is open", async function (assert) {
+    await visit("/latest");
+    assert.deepEqual(avatars(104), ["a", "c"]);
+
+    const topic = TOPICS.find(({ id }) => id === 104);
+    const updated = {
+      ...topic,
+      posts_count: 6,
+      highest_post_number: 6,
+      unread_posts: 4,
+      posters: [{ user_id: 4, extras: "latest", description: "" }],
+      latest_posters: [wrote(USERS[3], 6, 0), ...topic.latest_posters],
+    };
+    mockTopics(pretender, { response }, [updated]);
+
+    await publishToMessageBus("/latest", {
+      message_type: "latest",
+      topic_id: 104,
+      payload: { category_id: 1, archetype: "regular" },
+    });
+    await click(".show-more .alert");
+
+    assert.dom(`${row(104)} .keke-latest-posts__name`).hasText("dan");
+    assert.dom(`${row(104)} .keke-latest-posts__count`).includesText("4");
+    assert.deepEqual(avatars(104), ["a", "c", "d"], "the pictures too");
   });
 });
 

@@ -1,4 +1,5 @@
 import Component from "@glimmer/component";
+import { get } from "@ember/object";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
@@ -24,7 +25,7 @@ export default class LatestPosts extends Component {
   }
 
   get latestPoster() {
-    return this.topic.lastPosterUser ?? this.topic.last_poster;
+    return this.topic.lastPosterUser ?? get(this.topic, "last_poster");
   }
 
   get hasReplies() {
@@ -39,8 +40,9 @@ export default class LatestPosts extends Component {
     const read = this.topic.last_read_post_number ?? 0;
     const lately = Date.now() - settings.active_days * DAY;
 
-    // From the latest posters plugin, at most five people, the newest first
-    const people = (this.topic.latest_posters ?? []).filter(
+    // From the latest posters plugin, at most five people, the newest first.
+    // With get() the pictures also change when a new post arrives.
+    const people = (get(this.topic, "latest_posters") ?? []).filter(
       (user) => user.post_number > read && new Date(user.posted_at) > lately
     );
 
