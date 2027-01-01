@@ -7,6 +7,11 @@
   background: none;
   box-shadow: none;
 
+  // On iPhones the home screen app sometimes ends up behind the phone's clock.
+  // This is the height of the clock bar then, and zero at all other times.
+  box-sizing: content-box;
+  padding-top: env(safe-area-inset-top);
+
   &::before {
     content: "";
     position: absolute;
@@ -26,5 +31,18 @@
     #site-logo {
       height: 32px;
     }
+  }
+}
+
+// What covers the header on phones needs the same: the menus and the composer
+.menu-panel.slide-in::before {
+  content: "";
+  flex: none;
+  height: env(safe-area-inset-top);
+}
+
+#reply-control.open {
+  @include viewport.until(sm) {
+    padding-top: env(safe-area-inset-top);
   }
 }
