@@ -246,6 +246,7 @@ acceptance("Keke theme | Choosing the colours", function (needs) {
       palette(5, "No dark version"),
     ],
   });
+  needs.hooks.afterEach(clearCustomLastUnreadUrlCallbacks);
   needs.hooks.beforeEach(() => COOKIES.forEach((name) => removeCookie(name)));
   needs.hooks.afterEach(() =>
     COOKIES.forEach((name) => removeCookie(name, { path: "/" }))

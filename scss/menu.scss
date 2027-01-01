@@ -5,3 +5,9 @@
   --d-sidebar-footer-fade: transparent;
   background: var(--glass);
 }
+
+// On phones the list of colours would open behind the menu. Discourse has the
+// same rule for its own button for dark mode.
+.fk-d-menu.keke-palettes-content {
+  z-index: z("header");
+}

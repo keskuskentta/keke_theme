@@ -5,7 +5,6 @@ import { trustHTML } from "@ember/template";
 import DMenu from "discourse/float-kit/components/d-menu";
 import { reload } from "discourse/helpers/page-reloader";
 import { updateColorSchemeCookie } from "discourse/lib/color-scheme-picker";
-import cookie from "discourse/lib/cookie";
 import DButton from "discourse/ui-kit/d-button";
 import DDropdownMenu from "discourse/ui-kit/d-dropdown-menu";
 import { i18n } from "discourse-i18n";
@@ -49,11 +48,10 @@ export default class PaletteSelector extends Component {
   }
 
   get selectedId() {
-    return (
-      Number(cookie("color_scheme_id")) ||
-      this.session.userColorSchemeId ||
-      this.site.default_light_color_scheme?.id
-    );
+    // This is -1 when nothing has been chosen
+    const chosen = this.session.userColorSchemeId;
+
+    return chosen > 0 ? chosen : this.site.default_light_color_scheme?.id;
   }
 
   <template>
