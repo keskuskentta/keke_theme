@@ -7,13 +7,17 @@ const DAY = 24 * 60 * 60 * 1000;
 
 // The second line of a topic tells who replied and when:
 //
-//   ↳ (A)(B)(C) jonkka  2 päivää sitten
+//   ↳ (A)(B)(C) jonkka · 2 tuntia sitten
 //
 // The arrow starts from the title. If nobody has replied, there is a dot
 // instead.
 //
-// If a member has unread posts in the topic, their number and the people who
-// wrote them are on a green label.
+// The latest poster always has a picture. The others are people who have written
+// lately and whose posts the member hasn't read, so a topic that has been read
+// has only one picture. The number of unread posts is in front of the pictures,
+// on the same green.
+//
+// The line isn't a link, because it would go to the same place as the title.
 export default class LatestPosts extends Component {
   get topic() {
     return this.args.topic;
@@ -31,17 +35,13 @@ export default class LatestPosts extends Component {
     return this.args.unseen ? this.topic.posts_count : this.args.unreadPosts;
   }
 
-  // The more people have written lately, the more pictures there are. If there
-  // are unread posts, these are the people who wrote them.
   get people() {
     const read = this.topic.last_read_post_number ?? 0;
     const lately = Date.now() - settings.active_days * DAY;
 
     // From the latest posters plugin, at most five people, the newest first
-    const people = (this.topic.latest_posters ?? []).filter((user) =>
-      this.unreadCount
-        ? user.post_number > read
-        : new Date(user.posted_at) > lately
+    const people = (this.topic.latest_posters ?? []).filter(
+      (user) => user.post_number > read && new Date(user.posted_at) > lately
     );
 
     return people.length ? people.toReversed() : [this.latestPoster];
@@ -49,7 +49,7 @@ export default class LatestPosts extends Component {
 
   <template>
     {{#if this.latestPoster}}
-      <a class="keke-latest-posts" href={{this.topic.lastUnreadUrl}}>
+      <div class="keke-latest-posts">
         <svg
           aria-hidden="true"
           class="keke-latest-posts__symbol"
@@ -79,16 +79,17 @@ export default class LatestPosts extends Component {
               {{dAvatar user imageSize="small"}}
             {{~/each~}}
           </span>
-          <span
-            class="keke-latest-posts__name"
-          >{{this.latestPoster.username}}</span>
         </span>
 
+        <span
+          class="keke-latest-posts__name"
+        >{{this.latestPoster.username}}</span>
         <span class="sr-only">{{i18n
             (themePrefix (if this.hasReplies "replied" "started"))
           }}</span>
+        <span aria-hidden="true">·</span>
         {{dFormatDate this.topic.bumpedAt format="medium-with-ago"}}
-      </a>
+      </div>
     {{/if}}
   </template>
 }

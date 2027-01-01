@@ -3,6 +3,7 @@ import { number } from "discourse/lib/formatter";
 import { i18n } from "discourse-i18n";
 import CategoryList from "../components/category-list";
 import LatestPosts from "../components/latest-posts";
+import PaletteSelector from "../components/palette-selector";
 
 const RepliesCell = <template>
   <td class="keke-replies topic-list-data">
@@ -30,6 +31,8 @@ export default apiInitializer((api) => {
   api.renderInOutlet(
     "topic-list-main-link-bottom",
     <template>
+      {{! The line in front of the row tells this to those who see it }}
+      <div class="sr-only">{{@outletArgs.topic.category.name}}</div>
       <LatestPosts
         @topic={{@outletArgs.topic}}
         @unreadPosts={{@outletArgs.topic.unread_posts}}
@@ -56,6 +59,9 @@ export default apiInitializer((api) => {
       {{/if}}
     </template>
   );
+
+  // The button for choosing the colours, next to the one for dark mode
+  api.renderInOutlet("sidebar-footer-actions", PaletteSelector);
 
   // Hide the sidebar on first page load
   api.container.lookup("controller:application")?.set("showSidebar", false);

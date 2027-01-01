@@ -1,5 +1,6 @@
-import { visit } from "@ember/test-helpers";
+import { click, visit } from "@ember/test-helpers";
 import { test } from "qunit";
+import cookie, { removeCookie } from "discourse/lib/cookie";
 import { clearCustomLastUnreadUrlCallbacks } from "discourse/models/topic";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
@@ -61,13 +62,14 @@ const TOPICS = [
     unread_posts: 3,
     last_read_post_number: 2,
     latest_posters: [
-      wrote(USERS[2], 5, 20),
-      wrote(USERS[0], 3, 30),
-      wrote(USERS[1], 2, 40),
+      wrote(USERS[2], 5, 0.2),
+      wrote(USERS[0], 3, 0.3),
+      wrote(USERS[1], 2, 0.4),
     ],
   }),
   buildTopic(105, { unseen: true, last_read_post_number: null }),
   buildTopic(106, {
+    last_read_post_number: null,
     latest_posters: [
       wrote(USERS[2], 5, 0.2),
       wrote(USERS[3], 4, 0.5),
@@ -75,6 +77,8 @@ const TOPICS = [
     ],
   }),
   buildTopic(107, {
+    unread_posts: 3,
+    last_read_post_number: 2,
     latest_posters: [wrote(USERS[2], 5, 400), wrote(USERS[3], 4, 401)],
   }),
 ];
@@ -137,8 +141,15 @@ function avatars(id) {
 acceptance("Keke theme | Guests", function (needs) {
   needs.pretender((server, helper) => {
     mockServer(server, helper);
-    // Discourse doesn't send unread posts to guests
-    mockTopics(server, helper, TOPICS.slice(0, 2));
+    // Discourse doesn't tell guests what they have read
+    mockTopics(
+      server,
+      helper,
+      TOPICS.slice(0, 2).map((topic) => ({
+        ...topic,
+        last_read_post_number: null,
+      }))
+    );
   });
   needs.hooks.afterEach(clearCustomLastUnreadUrlCallbacks);
   needs.settings({
@@ -182,7 +193,12 @@ acceptance("Keke theme | Members", function (needs) {
   test("topic rows", async function (assert) {
     await visit("/latest");
 
+    assert.dom(`${row(101)} .keke-latest-posts__name`).hasText("cia");
+    assert.deepEqual(avatars(101), ["c"], "one picture when it is read");
     assert.dom(`${row(101)} .keke-latest-posts__count`).doesNotExist();
+    assert
+      .dom(`${row(101)} a:not(.badge-category__wrapper)`)
+      .exists({ count: 1 }, "the title is the only link");
 
     assert.dom(`${row(103)} .keke-latest-posts__count`).includesText("2");
     assert.deepEqual(avatars(103), ["c"], "only the latest poster is known");
@@ -207,5 +223,48 @@ acceptance("Keke theme | Phones", function (needs) {
 
     assert.dom(`${row(101)} .keke-latest-posts`).exists({ count: 1 });
     assert.dom(`${row(101)} .topic-item-stats`).doesNotExist();
+  });
+});
+
+acceptance("Keke theme | Choosing the colours", function (needs) {
+  const COOKIES = ["color_scheme_id", "dark_scheme_id"];
+  const palette = (id, name) => ({
+    id,
+    name,
+    is_dark: name.endsWith(", tumma"),
+    colors: [{ name: "quaternary", hex: "637882" }],
+  });
+
+  needs.pretender(mockServer);
+  needs.settings({ navigation_menu: "sidebar" });
+  needs.site({
+    default_light_color_scheme: palette(1, "Oletus"),
+    default_dark_color_scheme: palette(2, "Oletus, tumma"),
+    user_color_schemes: [
+      palette(3, "Melbourne"),
+      palette(4, "Melbourne, tumma"),
+      palette(5, "No dark version"),
+    ],
+  });
+  needs.hooks.beforeEach(() => COOKIES.forEach((name) => removeCookie(name)));
+  needs.hooks.afterEach(() =>
+    COOKIES.forEach((name) => removeCookie(name, { path: "/" }))
+  );
+
+  test("the button in the menu", async function (assert) {
+    await visit("/latest");
+    await click(".btn-sidebar-toggle");
+    await click(".keke-palettes-trigger");
+
+    const option = ".keke-palettes-content .dropdown-menu__item";
+    assert.dom(option).exists({ count: 2 });
+    assert.dom(`${option} [aria-pressed="true"]`).hasText("Oletus");
+
+    await click(`${option}:last-child button`);
+    assert.deepEqual(
+      COOKIES.map((name) => cookie(name)),
+      ["3", "4"],
+      "the light and the dark palette are remembered"
+    );
   });
 });

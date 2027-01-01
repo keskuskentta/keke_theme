@@ -6,7 +6,7 @@ fi:
       paris: "Milloin Pariisin värit ovat käytössä, esimerkiksi 17.5.-6.6. Jos kenttä on tyhjä, värit eivät vaihdu."
       london: "Milloin Lontoon värit ovat käytössä, esimerkiksi 21.6.-11.7. Jos kenttä on tyhjä, värit eivät vaihdu."
       new_york: "Milloin New Yorkin värit ovat käytössä, esimerkiksi 23.8.-12.9. Jos kenttä on tyhjä, värit eivät vaihdu."
-      active_days: "Montako päivää kirjoittajan kuva näkyy ketjun kohdalla viestin jälkeen. Kuvia on enintään viisi, ja viimeisin kirjoittaja näkyy aina. Vaatii keke-latest-posters-lisäosan."
+      active_days: "Montako päivää kirjoittajan kuva näkyy ketjun kohdalla viestin jälkeen. Kuvia on enintään viisi, ja viimeisin kirjoittaja näkyy aina. Luetussa ketjussa näkyy vain viimeisin kirjoittaja. Vaatii keke-latest-posters-lisäosan."
   replies:
     one: "%{number} vastaus"
     other: "%{number} vastausta"
@@ -18,3 +18,4 @@ fi:
     other: "lukematonta viestiä,"
   replied: "vastasi"
   started: "aloitti"
+  choose_palette: "Valitse värit"

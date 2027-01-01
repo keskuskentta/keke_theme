@@ -20,10 +20,11 @@
     height: auto;
     border-radius: 2px;
 
-    // Dark colours are lightened in dark mode
+    // All colours are lightened in dark mode, the darkest ones the most. They
+    // stay different in lightness too, which helps the colour-blind.
     background: light-dark(
       var(--category-badge-color),
-      oklch(from var(--category-badge-color) max(l, 0.62) c h)
+      oklch(from var(--category-badge-color) calc(l * 0.7 + 0.3) c h)
     );
   }
 }

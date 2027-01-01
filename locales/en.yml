@@ -6,7 +6,7 @@ en:
       paris: "Days when the Paris colours are shown, written as 17.5.-6.6. Leave empty to skip them."
       london: "Days when the London colours are shown, written as 21.6.-11.7. Leave empty to skip them."
       new_york: "Days when the New York colours are shown, written as 23.8.-12.9. Leave empty to skip them."
-      active_days: "Topic lists show the people who have written in the topic during this many last days, at most five. If nobody has, only the latest writer is shown. Needs the plugin keke-latest-posters."
+      active_days: "Topic lists show the people who have written in the topic during this many last days, at most five. If nobody has, only the latest writer is shown. Topics that have been read show only the latest writer. Needs the plugin keke-latest-posters."
   replies:
     one: "%{number} reply"
     other: "%{number} replies"
@@ -18,3 +18,4 @@ en:
     other: "unread posts,"
   replied: "replied"
   started: "started"
+  choose_palette: "Choose the colours"

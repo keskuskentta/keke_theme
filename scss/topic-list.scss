@@ -24,10 +24,29 @@
     }
   }
 
-  // The line tells the category, so its name is only read aloud
-  .link-bottom-line .badge-category__name {
-    position: absolute;
-    clip-path: inset(50%);
+  // Only the line is left of the category. Without this, moving with the Tab key
+  // would stop at a link that can't be seen.
+  .link-bottom-line .badge-category__wrapper {
+    height: 0;
+    visibility: hidden;
+
+    .badge-category::before {
+      visibility: visible;
+      pointer-events: none;
+    }
+  }
+
+  // The line is paler when the topic has been read, like the title
+  .visited .badge-category::before {
+    opacity: 0.35;
+  }
+
+  // On phones Discourse opens a topic from anywhere on its row, but only if the
+  // tap doesn't hit anything inside the row
+  .keke-latest-posts {
+    @include viewport.until(sm) {
+      pointer-events: none;
+    }
   }
 
   // The number of unread posts is on the second line of the topic instead
@@ -55,8 +74,8 @@
   }
 }
 
-// The second line of a topic: latest-posts.gjs. The name and the time are grey
-// like at the top of a post, so that the title stands out.
+// The second line of a topic: latest-posts.gjs. Everything is in the same grey
+// style, so that the title stands out.
 .keke-latest-posts {
   display: flex;
   gap: 6px;
@@ -87,41 +106,39 @@
   }
 
   &__people {
+    // What is behind the pictures. Their edges have the same colour.
+    --behind: var(--secondary);
     display: flex;
+    flex: none;
     gap: 6px;
     align-items: center;
-    min-width: 0;
+    background: var(--behind);
 
     &.--unread {
-      padding: 2px 9px 2px 3px;
-      border-radius: 12px;
-
-      // Darker in dark mode, so that the grey name is easy to read
-      background: light-dark(
-        color-mix(in srgb, var(--lime) 36%, transparent),
-        color-mix(in srgb, var(--lime) 22%, transparent)
+      --behind: light-dark(
+        color-mix(in srgb, var(--lime) 42%, var(--secondary)),
+        color-mix(in srgb, var(--lime) 28%, var(--secondary))
       );
+      padding: 2px 5px 2px 8px;
+      border-radius: 12px;
     }
   }
 
   &__count {
-    padding: 0 7px;
-    border-radius: 10px;
     font-weight: 600;
-    color: #222;
-    background: var(--lime);
+    color: var(--primary);
   }
 
   &__avatars {
-    flex: none;
+    display: flex;
 
     .avatar {
-      width: 20px;
-      height: 20px;
-      box-shadow: 0 0 0 1.5px var(--secondary);
+      width: 16px;
+      height: 16px;
+      box-shadow: 0 0 0 1.5px var(--behind);
 
       + .avatar {
-        margin-left: -4px;
+        margin-left: -3px;
       }
     }
   }
@@ -129,6 +146,5 @@
   &__name {
     overflow: hidden;
     text-overflow: ellipsis;
-    font-weight: 600;
   }
 }
