@@ -135,6 +135,7 @@
     .avatar {
       width: 16px;
       height: 16px;
+      background: var(--secondary); // some pictures are transparent
       box-shadow: 0 0 0 1.5px var(--behind);
 
       + .avatar {
